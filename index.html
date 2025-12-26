@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUC Royal Palace & Resorts | Professional System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        
+        :root { --gold: #c5a059; --dark: #0f172a; --light: #f1f5f9; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--light); color: #334155; }
+
+        header { background: var(--dark); color: white; padding: 15px 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid var(--gold); }
+        .logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.8rem; letter-spacing: 2px; }
+        nav a { color: #cbd5e1; text-decoration: none; margin-left: 20px; font-size: 0.8rem; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
+
+        .page { display: none; padding: 50px 8%; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1500'); 
+                height: 350px; background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px; }
+        .card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #e2e8f0; position: relative; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 25px; }
+        .price-tag { color: var(--gold); font-weight: bold; font-size: 1.2rem; margin: 10px 0; }
+
+        .glass-box { background: var(--white); padding: 40px; border-radius: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); max-width: 650px; margin: 0 auto; }
+        input, select { width: 100%; padding: 14px; margin: 10px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; outline: none; }
+        .btn { background: var(--dark); color: var(--gold); padding: 15px 30px; border: 2px solid var(--gold); border-radius: 12px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.3s; margin-top: 10px; }
+        .btn:hover { background: var(--gold); color: white; }
+
+        .receipt-container { background: white; padding: 40px; border-radius: 0; border: 1px solid #ddd; position: relative; }
+        .receipt-header { border-bottom: 2px solid var(--gold); padding-bottom: 20px; margin-bottom: 20px; text-align: center; }
+        
+        /* New Styles for Enhanced Sections */
+        .info-list { list-style: none; margin-top: 20px; }
+        .info-list li { padding: 15px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; }
+        .info-list li span { color: var(--gold); font-weight: 600; }
+
+        footer { background: var(--dark); color: #64748b; padding: 40px 8%; text-align: center; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MUC ROYAL</div>
+        <nav id="navBar" style="display: none;">
+            <a onclick="showSection('roomsPage')">Rooms</a>
+            <a onclick="showSection('diningPage')">Buffet</a>
+            <a onclick="showSection('toursPage')">Tours</a>
+            <a onclick="showSection('contactPage')">Contact</a>
+            <a onclick="location.reload()" style="color: #ef4444;">Logout</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1 id="heroTitle">MUC Royal Resorts</h1>
+        <p>Your ultimate destination for luxury and comfort</p>
+    </div>
+
+    <div class="container">
+        <div id="loginPage" class="page active">
+            <div class="glass-box" style="text-align: center;">
+                <h2 style="margin-bottom: 20px;">Guest Check-in</h2>
+                <input type="text" id="gName" placeholder="Full Name">
+                <input type="tel" id="gPhone" placeholder="Mobile Number">
+                <button class="btn" onclick="login()">Enter Resort System</button>
+            </div>
+        </div>
+
+        <div id="roomsPage" class="page">
+            <h2 style="text-align: center; font-family: 'Playfair Display'; font-size: 2.5rem;">Select Your Sanctuary</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600">
+                    <div class="card-body">
+                        <h3>Single Comfort</h3>
+                        <p style="font-size: 0.85rem; color: #64748b;">Luxury Modern Solo Stay, Queen-size bed.</p>
+                        <div class="price-tag">900 EGP / Night</div>
+                        <button class="btn" onclick="openBooking('Single Room', 900)">Book Now</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600">
+                    <div class="card-body">
+                        <h3>Double Deluxe</h3>
+                        <p style="font-size: 0.85rem; color: #64748b;">Perfect for couples with king-size view.</p>
+                        <div class="price-tag">1,800 EGP / Night</div>
+                        <button class="btn" onclick="openBooking('Double Room', 1800)">Book Now</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600">
+                    <div class="card-body">
+                        <h3>Royal Family Wing</h3>
+                        <p style="font-size: 0.85rem; color: #64748b;">Spacious multi-room suite for the whole family.</p>
+                        <div class="price-tag">4,500 EGP / Night</div>
+                        <button class="btn" onclick="openBooking('Family Suite', 4500)">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="bookingPage" class="page">
+            <div class="glass-box">
+                <h2 style="border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 20px;">Customize Your Stay</h2>
+                <div id="bookingSum" style="background: #f8fafc; padding: 15px; border-radius: 10px; margin-bottom: 20px;"></div>
+                
+                <label>Room View</label>
+                <select id="roomView">
+                    <option value="garden">Garden View (Standard)</option>
+                    <option value="pool">Pool View (+200 EGP)</option>
+                    <option value="sea">Sea View (+400 EGP)</option>
+                </select>
+
+                <label>Meal Plan</label>
+                <select id="mealPlan">
+                    <option value="none">Room Only</option>
+                    <option value="breakfast">Breakfast Only (+100)</option>
+                    <option value="lunch">Lunch Only (+200)</option>
+                    <option value="dinner">Dinner Only (+200)</option>
+                    <option value="all">Full Board (All Meals) (+450)</option>
+                </select>
+
+                <div style="margin: 15px 0; display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="kidsArea" style="width: 20px; height: 20px; cursor: pointer;">
+                    <label>Include Kids Area Access (+150 EGP)</label>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex:1;"><label>Check-in</label><input type="date" id="dateIn"></div>
+                    <div style="flex:1;"><label>Check-out</label><input type="date" id="dateOut"></div>
+                </div>
+                
+                <label>Number of Rooms</label>
+                <input type="number" id="roomQty" value="1" min="1">
+                
+                <button class="btn" onclick="sendToBackend()">Generate Invoice & Confirm</button>
+            </div>
+        </div>
+
+        <div id="diningPage" class="page">
+            <h2 style="text-align: center; font-family: 'Playfair Display'; font-size: 2.5rem;">Royal Dining Schedule</h2>
+            <div class="glass-box" style="margin-top: 30px;">
+                <p style="text-align: center; color: #64748b;">Enjoy our international buffet with world-class chefs.</p>
+                <ul class="info-list">
+                    <li>Breakfast Buffet <span>07:00 AM - 10:30 AM</span></li>
+                    <li>Lunch Buffet <span>01:00 PM - 04:00 PM</span></li>
+                    <li>Dinner Buffet <span>07:00 PM - 10:30 PM</span></li>
+                    <li>Late Night Snacks <span>12:00 AM - 02:00 AM</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="toursPage" class="page">
+            <h2 style="text-align: center; font-family: 'Playfair Display'; font-size: 2.5rem;">Explore with Us</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=600">
+                    <div class="card-body">
+                        <h3>Pyramids of Giza</h3>
+                        <p style="font-size: 0.85rem; color: #64748b;">A full day trip to the Great Pyramids and Sphinx.</p>
+                        <div class="price-tag">Every Sunday & Tuesday</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=600">
+                    <div class="card-body">
+                        <h3>Nile Dinner Cruise</h3>
+                        <p style="font-size: 0.85rem; color: #64748b;">Evening sailing with traditional Sufi & Belly dance.</p>
+                        <div class="price-tag">Daily at 06:00 PM</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=600">
+                    <div class="card-body">
+                        <h3>Old Cairo Tour</h3>
+                        <p style="font-size: 0.85rem; color: #64748b;">Explore Khan El Khalili and the Citadel.</p>
+                        <div class="price-tag">Every Friday</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contactPage" class="page">
+            <h2 style="text-align: center; font-family: 'Playfair Display'; font-size: 2.5rem;">Get in Touch</h2>
+            <div class="glass-box" style="margin-top: 30px;">
+                <ul class="info-list">
+                    <li>Reception (24/7) <span>Dial 100</span></li>
+                    <li>Room Service <span>Dial 202</span></li>
+                    <li>Emergency <span>Dial 999</span></li>
+                    <li>WhatsApp <span>+20 123 456 7890</span></li>
+                    <li>Email <span>support@mucroyal.com</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="receiptPage" class="page">
+            <div class="receipt-container" id="printableReceipt">
+                <div class="receipt-header">
+                    <h2>MUC ROYAL PALACE</h2>
+                    <p>Official Booking Invoice</p>
+                </div>
+                <div id="receiptContent">
+                    <p><strong>Booking ID:</strong> <span id="rec_id" style="color: var(--gold);"></span></p>
+                    <p><strong>Guest Name:</strong> <span id="rec_name"></span></p>
+                    <p><strong>Stay:</strong> <span id="rec_stay"></span> Night(s)</p>
+                    <p><strong>Room Type:</strong> <span id="rec_room"></span></p>
+                    <p><strong>View:</strong> <span id="rec_view"></span></p>
+                    <p><strong>Meals:</strong> <span id="rec_meals"></span></p>
+                    <p><strong>Kids Area:</strong> <span id="rec_kids"></span></p>
+                    <hr style="margin: 15px 0;">
+                    <h3 style="text-align: right;">Grand Total: <span id="rec_grand" style="color: var(--gold);"></span> EGP</h3>
+                </div>
+                <div class="no-print" style="margin-top: 30px; text-align: center;">
+                    <button class="btn" style="width: auto; padding: 10px 40px;" onclick="window.print()">Print Invoice</button>
+                    <button class="btn" style="width: auto; background:none; color:black; border:none;" onclick="location.reload()">New Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2025 MUC Grand Hotel | Python & Flask Project</p></footer>
+
+<script>
+    let bookingData = { name: "", phone: "", room: "", price: 0, nights: 1, qty: 1, view: "", meals: "", kidsArea: false };
+
+    function showSection(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function login() {
+        const n = document.getElementById('gName').value;
+        if(n) {
+            bookingData.name = n;
+            document.getElementById('navBar').style.display = 'block';
+            document.getElementById('heroTitle').innerText = `Welcome, ${n}`;
+            showSection('roomsPage');
+        } else { alert("Please enter your name."); }
+    }
+
+    function openBooking(room, price) {
+        bookingData.room = room;
+        bookingData.price = price;
+        document.getElementById('bookingSum').innerHTML = `<strong>Selected:</strong> ${room} - ${price} EGP / Night`;
+        showSection('bookingPage');
+    }
+
+    async function sendToBackend() {
+        const dateInVal = document.getElementById('dateIn').value;
+        const dateOutVal = document.getElementById('dateOut').value;
+
+        if(!dateInVal || !dateOutVal) { alert("Please select stay dates."); return; }
+
+        const checkIn = new Date(dateInVal);
+        const checkOut = new Date(dateOutVal);
+        
+        if(checkOut <= checkIn) { alert("Check-out date must be after check-in."); return; }
+
+        bookingData.nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+        bookingData.qty = document.getElementById('roomQty').value;
+        bookingData.view = document.getElementById('roomView').value;
+        bookingData.meals = document.getElementById('mealPlan').value;
+        bookingData.kidsArea = document.getElementById('kidsArea').checked;
+
+        try {
+            const response = await fetch('/api/reserve', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(bookingData)
+            });
+            const result = await response.json();
+
+            if(result.status === "Success") {
+                document.getElementById('rec_id').innerText = result.booking_id;
+                document.getElementById('rec_name').innerText = bookingData.name;
+                document.getElementById('rec_stay').innerText = bookingData.nights;
+                document.getElementById('rec_room').innerText = bookingData.room;
+                document.getElementById('rec_view').innerText = bookingData.view;
+                document.getElementById('rec_meals').innerText = bookingData.meals;
+                document.getElementById('rec_kids').innerText = bookingData.kidsArea ? "Included" : "No";
+                document.getElementById('rec_grand').innerText = result.total_amount.toLocaleString();
+                showSection('receiptPage');
+            } else {
+                alert("Server error: " + result.message);
+            }
+        } catch (error) {
+            console.error("Fetch error:", error);
+            alert("Connection error: Make sure the Python server is running!");
+        }
+    }
+</script>
+
+</body>
+</html>
